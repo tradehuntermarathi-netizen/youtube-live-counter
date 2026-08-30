@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    overflow: hidden;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.counter {
+    text-align: center;
+    color: white;
+}
+
+#count {
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.label {
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: #ffffff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="counter">
+    <div id="count">0</div>
+    <div class="label">SUBSCRIBERS</div>
+</div>
+
+<script>
+
+const CHANNEL_ID = "UCrED4B0M5zFnxatjiVMZTOQ";
+
+/* Yaha apni YouTube API Key dalni hai */
+const API_KEY = "YOUR_YOUTUBE_API_KEY";
+
+async function updateSubscribers() {
+
+    try {
+
+        const url =
+        `https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${API_KEY}`;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (data.items && data.items.length > 0) {
+
+            const subscribers =
+                data.items[0].statistics.subscriberCount;
+
+            document.getElementById("count").innerText =
+                Number(subscribers).toLocaleString();
+
+        }
+
+    } catch (error) {
+
+        console.log("Subscriber Count Error:", error);
+
+    }
+}
+
+updateSubscribers();
+
+/* Refresh every 60 seconds */
+setInterval(updateSubscribers, 60000);
+
+</script>
+
+</body>
+</html>
